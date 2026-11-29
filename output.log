@@ -1,0 +1,21 @@
+Building a Time-Series Dataset
+  data shape: (3, 5, 1)
+Resampling Series to a Common Length
+  resampled shape: (3, 10, 1)
+Scaling Without Leakage (seed 0)
+  train shape: (160, 50, 1)   test shape: (40, 50, 1)
+  train mean: -0.0000   train std: 1.0000
+  test mean: 0.0000   test std: 1.0000
+  pipeline steps: ['timeseriesscalermeanvariance']
+Clustering Time Series
+  K-Shape cluster sizes: [36, 1, 63]
+  DTW K-Means cluster sizes: [34, 31, 35]
+  figure: figures/kshape_centroids.png
+Classification with Leakage-Safe Workflow
+  Mean CV accuracy: 0.50 ± 0.03
+  Hold-out accuracy: 0.45
+Measuring Similarity with DTW
+  DTW distance: 1.41
+Feature Extraction via SAX
+  SAX symbols: [1, 2, 2, 2, 2]
+  SAX symbols: [2, 2, 2, 2, 2]
