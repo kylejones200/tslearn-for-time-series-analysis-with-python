@@ -1,16 +1,51 @@
 [project]
-name = "tslearn-for-time-series-analysis-with-python"
+name = "tslearn-tour"
 version = "0.1.0"
+description = "Companion code for the Medium article 'tslearn for Time Series Analysis with Python': resampling, leakage-safe scaling, K-Shape and DTW clustering, DTW k-NN, SAX."
+readme = "README.md"
 requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kyle Jones" }]
 dependencies = [
-    "pydantic>=2.10.0",
-    "pytest>=8.0",
-    "matplotlib>=3.10.9",
-    "numpy>=2.4.4",
-    "scikit-learn>=1.8.0",
-    "tslearn>=0.8.1",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "scikit-learn>=1.5",
+    "tslearn>=0.6.3",
 ]
+
+[project.scripts]
+tslearn-tour = "tslearn_tour.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tslearn_tour"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["article.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "PLR2004", "T201"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "T201"]
+".pre-commit/**" = ["PLR2004"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+filterwarnings = [
+    # tslearn warns at import that optional HDF5 model saving is unavailable; unused here.
+    "ignore:h5py not installed:UserWarning",
+    # The article calls plt.show(); tests run headless on Agg.
+    "ignore:FigureCanvasAgg is non-interactive:UserWarning",
+]
